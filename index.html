@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Personal portfolio hero banner with a modern pill navigation and interactive tilt animation."
+    />
+    <title>Jeeya Shrivastava Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./main.css" />
+  </head>
+  <body>
+    <div class="cursor-aura" id="cursor-aura" aria-hidden="true">
+      <img
+        src="./assets/Cursor.png"
+        alt=""
+        class="cursor-aura__image"
+        width="560"
+        height="530"
+        loading="eager"
+      />
+    </div>
+
+    <header class="hero-shell">
+      <nav class="site-nav is-hero" aria-label="Primary">
+        <div class="site-nav__group site-nav__group--left">
+          <a class="nav-link is-active" href="#home">Home</a>
+          <a class="nav-link" href="#projects">Work</a>
+        </div>
+        <div class="site-nav__group site-nav__group--right">
+          <a class="nav-link" href="#about">About</a>
+          <a class="nav-link" href="#contact">Contact</a>
+        </div>
+      </nav>
+
+      <main id="home" class="hero-section hero-section--video" data-tilt-area>
+        <div class="hero-visual reveal" id="hero-visual">
+          <div class="tilt-frame" id="tilt-frame">
+            <img class="hero-portrait hero-portrait--jpeg" src="./assets/hero-portrait.jpeg" alt="" aria-hidden="true" />
+            <img class="hero-portrait hero-portrait--png" src="./assets/hero-portrait.png" alt="Portrait of Jeeya Shrivastava" />
+            <div class="hero-copy">
+              <div class="hero-copy__left">
+                <p class="hero-greeting">Hi, I am</p>
+                <h1>Jeeya<br />Shrivastava</h1>
+                <div class="hero-disciplines" aria-label="Area of focus">
+                  <span>UI/UX Design</span>
+                  <span>Product Design</span>
+                </div>
+              </div>
+              <div class="hero-copy__right">
+                <p>I design and build intuitive digital experiences that help startups and brands grow and perform better.</p>
+                <div class="hero-actions">
+                  <a href="https://www.linkedin.com/in/jeeya-shrivastava-a858472b3/">Contact</a>
+                  <a href="https://drive.google.com/file/d/1h_dwLPz56gk1LsFsZ_K8ZZise1q_p6Lx/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Download CV</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </header>
+
+    <section class="scroll-story" aria-label="Process transition section">
+      <div class="scroll-story__sticky">
+        <div class="scroll-story__stage">
+          <div class="scroll-story__visual" id="scroll-visual">
+            <img
+              src="./assets/Com.png"
+              alt="Portfolio collage of Jeeya Shrivastava's design projects"
+              class="scroll-story__image"
+              width="1198"
+              height="749"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="scroll-story__copy" id="scroll-copy">
+            <h2>
+              Designing clarity.<br />
+              Building experience.<br />
+              Delivering impact.
+            </h2>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="work-showcase" aria-labelledby="work-showcase-title">
+      <div class="work-showcase__inner">
+        <div class="work-showcase__header">
+          <div class="work-showcase__intro">
+            <h2 id="work-showcase-title" class="work-showcase__title">Projects</h2>
+            <p class="work-showcase__description">
+              contemporary, user-friendly web designs and digital solutions
+              built to bring your vrand to life.
+            </p>
+          </div>
+        </div>
+
+        <div class="project-grid">
+          <article class="project-card">
+            <a class="project-card__link" href="https://www.behance.net/gallery/256693109/Parallel-Private-Couples-App-UXUI-Case-Study" aria-label="View Parallel couples app case study">
+              <div class="project-card__media">
+                <img src="./assets/Parallel.png" alt="Parallel private couples app case study cover" class="project-card__image" width="1393" height="1129" loading="lazy" />
+              </div>
+              <h3 class="project-card__title">Parallel</h3>
+              <p class="project-card__meta">App for Couples · Product Design</p>
+            </a>
+          </article>
+
+          <article class="project-card">
+            <a class="project-card__link" href="https://www.behance.net/gallery/253669879/BBMC-Medical-College-UXUI-Redesign" aria-label="View BBMC medical college redesign case study">
+              <div class="project-card__media">
+                <img src="./assets/BBMC Cover.jpg" alt="BBMC medical college website redesign cover" class="project-card__image" width="808" height="632" loading="lazy" />
+              </div>
+              <h3 class="project-card__title">BBMC</h3>
+              <p class="project-card__meta">Medical College UI/UX Redesign</p>
+            </a>
+          </article>
+
+          <article class="project-card">
+            <a class="project-card__link" href="https://www.behance.net/gallery/248446171/The-Design-Hub-A-Centralized-Ecosystem-for-Designers" aria-label="View Waste Management project">
+              <div class="project-card__media">
+                <img
+                  src="./assets/Designhub.jpg"
+                  alt="The Design Hub project preview"
+                  class="project-card__image"
+                  width="1200"
+                  height="960"
+                  loading="lazy"
+                />
+              </div>
+              <h3 class="project-card__title">The Design Hub</h3>
+              <p class="project-card__meta">App Design</p>
+              </a>
+            </article>
+  
+          <article class="project-card">
+            <a class="project-card__link" href="https://www.behance.net/gallery/245891879/Bird-Valley-Food-Ordering-Mobile-App-UIUX-Case-Study" aria-label="View Food Ordering Delivery App project">
+              <div class="project-card__media">
+                <img
+                  src="./assets/Birdvalley.jpg"
+                  alt="Bird Valley project preview"
+                  class="project-card__image"
+                  width="1200"
+                  height="960"
+                  loading="lazy"
+                />
+              </div>
+              <h3 class="project-card__title">Bird Valley</h3>
+              <p class="project-card__meta">UI Design</p>
+              </a>
+            </article>
+  
+          <article class="project-card project-card--more" hidden>
+            <a class="project-card__link" href="https://www.behance.net/gallery/248449999/Skinora-Budget-First-Skincare-Assistant" aria-label="View Waste Management project">
+              <div class="project-card__media">
+                <img
+                  src="./assets/Skinora.jpg"
+                  alt="Skinora project preview"
+                  class="project-card__image"
+                  width="1200"
+                  height="960"
+                  loading="lazy"
+                />
+              </div>
+              <h3 class="project-card__title">Skinora - Budget first skincare platform</h3>
+              <p class="project-card__meta">App Design</p>
+              </a>
+            </article>
+  
+          <article class="project-card project-card--more" hidden>
+            <a class="project-card__link" href="#projects" aria-label="View Food Ordering Delivery App project">
+              <div class="project-card__media">
+                <img
+                  src="./assets/CosRent.jpg"
+                  alt="CosRent project preview"
+                  class="project-card__image"
+                  width="1200"
+                  height="960"
+                  loading="lazy"
+                />
+              </div>
+              <h3 class="project-card__title">CosRent - Making Cosplay Affordable and Confident</h3>
+              <p class="project-card__meta">Omnichannel Website Design</p>
+              </a>
+            </article>
+        </div>
+
+        <div class="work-showcase__footer">
+          <button class="work-showcase__cta" type="button" aria-expanded="false">View More</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="about-story" aria-labelledby="about-story-title">
+      <div class="about-story__sticky">
+        <div class="about-story__inner">
+          <div class="about-story__intro" id="about-intro">
+            <h2 id="about-story-title">
+              I turn thoughtful ideas into<br />
+              <strong>clear, human experiences</strong><br />
+              that <em>feel effortless.</em>
+            </h2>
+          </div>
+
+          <div class="about-story__left" id="about-left">
+            <div class="about-story__portrait">
+              <img
+                src="./assets/IMG_4107-transparent.png"
+                alt="Portrait of Jeeya"
+                class="about-story__portrait-image"
+                width="784"
+                height="1360"
+                loading="lazy"
+              />
+            </div>
+          </div>
+
+          <aside class="about-story__side" id="about-side">
+            <div class="about-quote">
+              <p>
+                <span class="about-quote__eyebrow">A little about me</span>
+                Hi, I&apos;m <strong>Jeeya.</strong> I&apos;m a UI/UX designer
+                who blends curiosity, user insight, and visual craft to make
+                digital products feel simple, useful, and memorable.
+              </p>
+            </div>
+
+            <div class="about-toolkit">
+              <div class="about-toolkit__rule" aria-hidden="true"></div>
+              <div class="about-toolkit__header">
+                <h3>Toolkit</h3>
+              </div>
+              <div class="about-toolkit__icons" aria-label="Design tools">
+                <div class="about-toolkit__tool">
+                  <span class="tool-badge tool-badge--figma" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <rect x="10" y="4" width="20" height="20" rx="10" fill="#F24E1E"></rect>
+                    <rect x="10" y="24" width="20" height="20" rx="10" fill="#A259FF"></rect>
+                    <rect x="10" y="44" width="20" height="16" rx="8" fill="#0ACF83"></rect>
+                    <rect x="30" y="4" width="20" height="20" rx="10" fill="#FF7262"></rect>
+                    <circle cx="40" cy="34" r="10" fill="#1ABCFE"></circle>
+                  </svg>
+                  </span>
+                  <span>Figma</span>
+                </div>
+                <div class="about-toolkit__tool">
+                  <span class="tool-badge tool-badge--ps" aria-hidden="true">Ps</span>
+                  <span>Photoshop</span>
+                </div>
+                <div class="about-toolkit__tool">
+                  <span class="tool-badge tool-badge--ai" aria-hidden="true">Ai</span>
+                  <span>Illustrator</span>
+                </div>
+                <div class="about-toolkit__tool">
+                  <span class="tool-badge tool-badge--id" aria-hidden="true">Id</span>
+                  <span>InDesign</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="skill-marquee" aria-label="Skills and services">
+      <div class="skill-marquee__track">
+        <div class="skill-marquee__group">
+          <span class="skill-marquee__item">UI/UX Design</span>
+          <span class="skill-marquee__item">Wireframing &amp; Prototyping</span>
+          <span class="skill-marquee__item">User Research</span>
+          <span class="skill-marquee__item">User Flow</span>
+          <span class="skill-marquee__item">Information Architecture</span>
+          <span class="skill-marquee__item">Responsive Design</span>
+          <span class="skill-marquee__item">Visual Design</span>
+          <span class="skill-marquee__item">Layout Design</span>
+        </div>
+        <div class="skill-marquee__group" aria-hidden="true">
+          <span class="skill-marquee__item">UI/UX Design</span>
+          <span class="skill-marquee__item">Wireframing &amp; Prototyping</span>
+          <span class="skill-marquee__item">User Research</span>
+          <span class="skill-marquee__item">User Flow</span>
+          <span class="skill-marquee__item">Information Architecture</span>
+          <span class="skill-marquee__item">Responsive Design</span>
+          <span class="skill-marquee__item">Visual Design</span>
+          <span class="skill-marquee__item">Layout Design</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-work" aria-labelledby="how-work-title">
+      <div class="how-work__inner">
+        <div class="how-work__intro reveal-on-scroll">
+          <h2 id="how-work-title">How I Work</h2>
+          <p>
+            I approach every project by aligning user needs with business
+            goals. From research and structure to design and refinement, my
+            process ensures solutions that are purposeful, scalable, and
+            effective.
+          </p>
+        </div>
+
+        <div class="how-work__content">
+          <div class="how-work__visual reveal-on-scroll">
+            <img
+              src="./assets/UI.png"
+              alt="Process illustration placeholder"
+              class="how-work__image"
+              id="how-work-image"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="how-work__steps reveal-on-scroll" role="tablist" aria-label="How I Work steps">
+            <button class="how-work__step" type="button" role="tab" aria-selected="false" data-image="./assets/Research.png">Research &amp; Audit</button>
+            <button class="how-work__step" type="button" role="tab" aria-selected="false" data-image="./assets/UX.png">UX Architecture</button>
+            <button class="how-work__step is-active" type="button" role="tab" aria-selected="true" data-image="./assets/UI.png">UI System</button>
+            <button class="how-work__step" type="button" role="tab" aria-selected="false" data-image="./assets/dev.png">Development</button>
+            <button class="how-work__step" type="button" role="tab" aria-selected="false" data-image="./assets/Measure.png">Measure &amp; Optimize</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <footer id="contact" class="site-footer" aria-labelledby="footer-title">
+      <div class="site-footer__panel">
+        <h2 id="footer-title" class="site-footer__title">Let&apos;s Create Together</h2>
+        <p class="site-footer__text">
+          Have a project in mind, an idea brewing, or just want to say hi? My
+          inbox is always open.
+        </p>
+        <a class="site-footer__email" href="mailto:jeeyashrivastavastava49@gmail.com">jeeyashrivastavastava49@gmail.com</a>
+        <div class="site-footer__actions" aria-label="Social links">
+          <a class="footer-pill" href="https://www.behance.net/jeeyashrivas" aria-label="Behance">
+            <span class="footer-pill__icon">Be</span>
+            <span>Behance</span>
+          </a>
+          <a class="footer-pill" href="https://www.linkedin.com/in/jeeya-shrivastava-a858472b3/" aria-label="LinkedIn">
+            <span class="footer-pill__icon">in</span>
+            <span>LinkedIn</span>
+          </a>
+          <a class="footer-pill" href="https://www.instagram.com/j_design.ss/?utm_source=ig_web_button_share_sheet" aria-label="Instagram">
+            <span class="footer-pill__icon footer-pill__icon--instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3.25" y="3.25" width="17.5" height="17.5" rx="5"></rect>
+                <circle cx="12" cy="12" r="4.25"></circle>
+                <circle cx="17.5" cy="6.8" r="1.15" class="instagram-dot"></circle>
+              </svg>
+            </span>
+            <span>Instagram</span>
+          </a>
+        </div>
+      </div>
+      <div class="site-footer__meta">
+        <p>&copy; 2026 Jeeya Shrivastava. All rights reserved.</p>
+        <p>Designed with &#9825; &amp; lots of Figma</p>
+        <p>Pune, India</p>
+      </div>
+    </footer>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
