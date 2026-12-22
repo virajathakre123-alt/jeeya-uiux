@@ -13,11 +13,8 @@ const aboutIntro = document.getElementById("about-intro");
 const aboutLeft = document.getElementById("about-left");
 const aboutSide = document.getElementById("about-side");
 const cursorAura = document.getElementById("cursor-aura");
-const howWorkImage = document.getElementById("how-work-image");
-const howWorkSteps = document.querySelectorAll(".how-work__step");
-const moreProjectsButton = document.querySelector(".work-showcase__cta");
-const hiddenProjectCards = document.querySelectorAll(".project-card--more");
 const revealItems = document.querySelectorAll(".reveal-on-scroll");
+const processItems = document.querySelectorAll(".how-work__item");
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 if (tiltArea && heroJpegPortrait && !prefersReducedMotion.matches) {
@@ -37,19 +34,20 @@ if (tiltArea && heroJpegPortrait && !prefersReducedMotion.matches) {
 
 const compactScreen = window.matchMedia("(max-width: 640px)");
 
-if (moreProjectsButton && hiddenProjectCards.length) {
-  moreProjectsButton.addEventListener("click", () => {
-    const expanded = moreProjectsButton.getAttribute("aria-expanded") === "true";
-    hiddenProjectCards.forEach((card) => { card.hidden = expanded; });
-    moreProjectsButton.setAttribute("aria-expanded", String(!expanded));
-    moreProjectsButton.textContent = expanded ? "View More" : "View Less";
+processItems.forEach((item) => {
+  item.addEventListener("toggle", () => {
+    if (!item.open) return;
+    processItems.forEach((other) => {
+      if (other !== item) other.open = false;
+    });
   });
-}
+});
+
 
 if (heroSection && !prefersReducedMotion.matches) {
   const updateHeroFade = () => {
     const rect = heroSection.getBoundingClientRect();
-    const fadeDistance = Math.max(window.innerHeight * 0.2, 1);
+    const fadeDistance = Math.max(window.innerHeight * 0.42, 1);
     const fadeProgress = Math.min(Math.max((window.innerHeight - rect.bottom) / fadeDistance, 0), 1);
     heroSection.style.setProperty("--hero-fade", (1 - fadeProgress).toFixed(3));
   };
@@ -234,44 +232,6 @@ if (aboutStory && aboutIntro && aboutLeft && aboutSide && !prefersReducedMotion.
   aboutIntro.style.transform = "translate(-50%, -50%)";
 }
 
-if (howWorkImage && howWorkSteps.length) {
-  let howWorkIndex = [...howWorkSteps].findIndex((step) =>
-    step.classList.contains("is-active")
-  );
-
-  if (howWorkIndex < 0) {
-    howWorkIndex = 0;
-  }
-
-  const setHowWorkStep = (index) => {
-    howWorkSteps.forEach((button, buttonIndex) => {
-      const isActive = buttonIndex === index;
-      button.classList.toggle("is-active", isActive);
-      button.setAttribute("aria-selected", String(isActive));
-    });
-
-    const activeStep = howWorkSteps[index];
-    if (activeStep?.dataset.image) {
-      howWorkImage.src = activeStep.dataset.image;
-    }
-  };
-
-  howWorkSteps.forEach((step, index) => {
-    step.addEventListener("click", () => {
-      howWorkIndex = index;
-      setHowWorkStep(index);
-    });
-  });
-
-  setHowWorkStep(howWorkIndex);
-
-  if (!prefersReducedMotion.matches) {
-    window.setInterval(() => {
-      howWorkIndex = (howWorkIndex + 1) % howWorkSteps.length;
-      setHowWorkStep(howWorkIndex);
-    }, 2600);
-  }
-}
 
 if (revealItems.length && !prefersReducedMotion.matches) {
   const revealObserver = new IntersectionObserver(
@@ -320,4 +280,27 @@ if (
   window.addEventListener("mouseleave", hideAura);
   window.addEventListener("mousedown", () => cursorAura.classList.add("is-pressed"));
   window.addEventListener("mouseup", () => cursorAura.classList.remove("is-pressed"));
+}
+
+const backToTop = document.querySelector('.back-to-top');
+if (backToTop) {
+  const updateBackToTop = () => {
+    backToTop.classList.toggle('is-visible', window.scrollY > 480);
+  };
+  updateBackToTop();
+  window.addEventListener('scroll', updateBackToTop, { passive: true });
+}
+
+const copyEmailButton = document.querySelector('.copy-email');
+const copyEmailFeedback = document.querySelector('.copy-feedback');
+const jeeyaEmail = 'jeeyashrivastavastava49@gmail.com';
+if (copyEmailButton && copyEmailFeedback) {
+  copyEmailButton.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(jeeyaEmail);
+      copyEmailFeedback.textContent = 'Email copied';
+    } catch {
+      copyEmailFeedback.textContent = 'Copy unavailable. Select the email address to copy it.';
+    }
+  });
 }
