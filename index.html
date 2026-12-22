@@ -33,6 +33,10 @@
 
     <header class="hero-shell">
       <nav class="site-nav is-hero" aria-label="Primary">
+        <a class="mobile-nav-brand" href="#home">Jeeya Shrivastava</a>
+        <button class="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
         <div class="site-nav__group site-nav__group--left">
           <a class="nav-link is-active" href="#home">Home</a>
           <a class="nav-link" href="#projects">Work</a>
@@ -75,14 +79,17 @@
       <div class="scroll-story__sticky">
         <div class="scroll-story__stage">
           <div class="scroll-story__visual" id="scroll-visual">
-            <img
-              src="./assets/Com.png"
-              alt="Portfolio collage of Jeeya Shrivastava's design projects"
-              class="scroll-story__image"
-              width="1198"
-              height="749"
-              loading="lazy"
-            />
+            <picture class="scroll-story__picture">
+              <source media="(max-width: 767px)" srcset="./assets/section_2_mobile.png" width="644" height="633" />
+              <img
+                src="./assets/Com.png"
+                alt="Portfolio collage of Jeeya Shrivastava's design projects"
+                class="scroll-story__image"
+                width="1198"
+                height="749"
+                loading="lazy"
+              />
+            </picture>
           </div>
 
           <div class="scroll-story__copy" id="scroll-copy">

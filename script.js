@@ -3,6 +3,7 @@ const tiltArea = document.querySelector("[data-tilt-area]");
 const heroJpegPortrait = document.querySelector(".hero-portrait--jpeg");
 const navLinks = document.querySelectorAll(".nav-link");
 const siteNav = document.querySelector(".site-nav");
+const mobileMenuToggle = document.querySelector(".mobile-menu-toggle");
 const heroSection = document.getElementById("home");
 const scrollStory = document.querySelector(".scroll-story");
 const scrollVisual = document.getElementById("scroll-visual");
@@ -33,6 +34,30 @@ if (tiltArea && heroJpegPortrait && !prefersReducedMotion.matches) {
 }
 
 const compactScreen = window.matchMedia("(max-width: 640px)");
+
+const closeMobileMenu = ({ returnFocus = false } = {}) => {
+  if (!siteNav || !mobileMenuToggle) return;
+  siteNav.classList.remove('is-open');
+  mobileMenuToggle.setAttribute('aria-expanded', 'false');
+  mobileMenuToggle.setAttribute('aria-label', 'Open navigation menu');
+  if (returnFocus) mobileMenuToggle.focus();
+};
+
+if (siteNav && mobileMenuToggle) {
+  mobileMenuToggle.addEventListener('click', () => {
+    const open = mobileMenuToggle.getAttribute('aria-expanded') !== 'true';
+    siteNav.classList.toggle('is-open', open);
+    mobileMenuToggle.setAttribute('aria-expanded', String(open));
+    mobileMenuToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+  });
+  document.addEventListener('pointerdown', (event) => {
+    if (!siteNav.contains(event.target)) closeMobileMenu();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && mobileMenuToggle.getAttribute('aria-expanded') === 'true') closeMobileMenu({ returnFocus: true });
+  });
+  window.matchMedia('(min-width: 641px)').addEventListener('change', () => closeMobileMenu());
+}
 
 processItems.forEach((item) => {
   item.addEventListener("toggle", () => {
@@ -98,7 +123,10 @@ if (navLinks.length) {
   };
 
   navLinks.forEach((link) => {
-    link.addEventListener("click", () => setActiveNavLink(link));
+    link.addEventListener("click", () => {
+      setActiveNavLink(link);
+      closeMobileMenu();
+    });
   });
 
   const updateActiveNavOnScroll = () => {
@@ -173,6 +201,11 @@ if (
       visualTranslateY = isCompact ? -52 : -92;
       visualOpacity = 0;
       textOpacity = mapRange(rawProgress, 0.75, 1, 1, 0);
+    }
+
+    if (window.matchMedia("(max-width: 767px)").matches) {
+      visualScale = 1;
+      visualTranslateY = 0;
     }
 
     scrollVisual.style.transform = `translateY(${visualTranslateY}px) scale(${visualScale})`;
