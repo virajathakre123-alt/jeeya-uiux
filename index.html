@@ -361,10 +361,12 @@
                 <p class="dm-bubble dm-bubble--incoming">Have a design opportunity, an interesting project, or just want to connect?</p>
                 <p class="dm-bubble dm-bubble--incoming">I&apos;d love to hear from you. Drop me a message and let&apos;s start a conversation!</p>
               </div>
-              <div class="dm-compose" aria-hidden="true">
-                <span class="dm-compose__placeholder">Message…</span>
-                <span class="dm-compose__send"><svg viewBox="0 0 24 24"><path d="M3 11.5 21 3l-7 18-3.5-7-7.5-2.5Zm7.5 2.5L21 3"></path></svg></span>
-              </div>
+              <form class="dm-compose">
+                <label class="visually-hidden" for="dm-message">Your message to Jeeya</label>
+                <input id="dm-message" name="message" type="text" placeholder="Message…" autocomplete="off">
+                <button type="submit" aria-label="Open email to send your message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 21 3l-7 18-3.5-7-7.5-2.5Zm7.5 2.5L21 3"></path></svg></button>
+              </form>
+              <p class="dm-feedback" aria-live="polite"></p>
             </div>
           </div>
           <p class="phone-caption">A quick note opens in your email app.</p>

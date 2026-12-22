@@ -285,7 +285,14 @@ if (
 const backToTop = document.querySelector('.back-to-top');
 if (backToTop) {
   const updateBackToTop = () => {
-    backToTop.classList.toggle('is-visible', window.scrollY > 480);
+    const mobile = window.matchMedia('(max-width: 640px)').matches;
+    const coveredSectionVisible = mobile && ['projects', 'contact'].some((id) => {
+      const section = document.getElementById(id);
+      if (!section) return false;
+      const rect = section.getBoundingClientRect();
+      return rect.top < window.innerHeight && rect.bottom > 0;
+    });
+    backToTop.classList.toggle('is-visible', window.scrollY > 480 && !coveredSectionVisible);
   };
   updateBackToTop();
   window.addEventListener('scroll', updateBackToTop, { passive: true });
@@ -302,5 +309,27 @@ if (copyEmailButton && copyEmailFeedback) {
     } catch {
       copyEmailFeedback.textContent = 'Copy unavailable. Select the email address to copy it.';
     }
+  });
+}
+
+const messageForm = document.querySelector('.dm-compose');
+const messageInput = document.querySelector('#dm-message');
+const messageFeedback = document.querySelector('.dm-feedback');
+if (messageForm && messageInput && messageFeedback) {
+  messageForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const message = messageInput.value.trim();
+    if (!message) {
+      messageFeedback.textContent = 'Write a message first.';
+      messageInput.focus();
+      return;
+    }
+    messageFeedback.textContent = 'Opening your email app…';
+    const subject = encodeURIComponent("Let's collaborate");
+    const body = encodeURIComponent(message);
+    window.location.href = `mailto:jeeyashrivastavastava49@gmail.com?subject=${subject}&body=${body}`;
+  });
+  messageInput.addEventListener('input', () => {
+    if (messageInput.value.trim()) messageFeedback.textContent = '';
   });
 }
