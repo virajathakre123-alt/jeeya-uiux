@@ -1,74 +1,90 @@
-// Capture contact submissions at the document level so replaced forms remain wired.
-// Register before the rest of this file initializes, so unrelated UI errors cannot
-// leave the contact form falling back to a native GET submission.
-if (!document.documentElement.dataset.contactSubmitBound) {
-  document.documentElement.dataset.contactSubmitBound = 'true';
-  document.addEventListener('submit', async (event) => {
-    const contactForm = event.target;
-    if (!(contactForm instanceof HTMLFormElement) || !contactForm.matches('.contact-form, .dm-compose')) return;
-
-    event.preventDefault();
+// Attach directly to the real form so DevTools can inspect its submit listener.
+// The observer handles replacement of the contact component without duplicate binds.
+const initializeContactForms = () => {
+  document.querySelectorAll('form.contact-form, form.dm-compose').forEach((contactForm) => {
+    if (contactForm.dataset.contactSubmitBound === 'true') return;
+    contactForm.dataset.contactSubmitBound = 'true';
     const feedback = contactForm.querySelector('.contact-feedback, .dm-feedback');
     const submitButton = contactForm.querySelector('button[type="submit"]');
-    const nameInput = contactForm.elements.namedItem('name');
-    const emailInput = contactForm.elements.namedItem('email');
-    const messageInput = contactForm.elements.namedItem('message');
-    if (!feedback || !submitButton || !nameInput || !emailInput || !messageInput || submitButton.disabled) return;
 
-    const name = nameInput.value.trim();
-    const email = emailInput.value.trim();
-    const message = messageInput.value.trim();
-    const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    if (!name || name.length > 100 || !validEmail || email.length > 254 || !message || message.length > 5000) {
-      feedback.textContent = 'Enter your name, a valid email address and a message.';
-      if (!name || name.length > 100) nameInput.focus();
-      else if (!validEmail || email.length > 254) emailInput.focus();
-      else messageInput.focus();
-      return;
-    }
+    contactForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!feedback || !submitButton || submitButton.disabled) return;
 
-    const sendIcon = submitButton.innerHTML;
-    feedback.textContent = 'Sending…';
-    contactForm.setAttribute('aria-busy', 'true');
-    submitButton.disabled = true;
-    submitButton.setAttribute('aria-label', 'Sending message');
-    submitButton.textContent = '…';
-    try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name,
-          email,
-          message,
-          company: contactForm.elements.namedItem('company')?.value || '',
-        }),
-      });
-      let result = {};
-      try { result = await response.json(); } catch {}
-      if (!response.ok || (result.ok !== true && result.success !== true)) {
-        throw new Error(result.error || result.message || 'Message could not be sent. Please try again.');
+      const nameInput = contactForm.elements.namedItem('name');
+      const emailInput = contactForm.elements.namedItem('email');
+      const messageInput = contactForm.elements.namedItem('message');
+      if (!nameInput || !emailInput || !messageInput) {
+        feedback.textContent = 'The contact form is unavailable. Please refresh and try again.';
+        return;
       }
-      contactForm.reset();
-      feedback.textContent = 'Message sent successfully. Thanks for reaching out!';
-    } catch (error) {
-      feedback.textContent = error.message || 'Unable to send your message. Please try again.';
-    } finally {
-      submitButton.disabled = false;
-      submitButton.setAttribute('aria-label', 'Send message');
-      submitButton.innerHTML = sendIcon;
-      contactForm.removeAttribute('aria-busy');
-    }
-  }, true);
-  document.addEventListener('input', (event) => {
-    const contactForm = event.target.closest?.('.contact-form, .dm-compose');
-    if (!contactForm) return;
-    const feedback = contactForm.querySelector('.contact-feedback, .dm-feedback');
-    const submitButton = contactForm.querySelector('button[type="submit"]');
-    if (feedback && submitButton && !submitButton.disabled && !feedback.textContent.startsWith('Message sent successfully')) {
-      feedback.textContent = '';
-    }
-  }, true);
+
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim();
+      const message = messageInput.value.trim();
+      const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if (!name || name.length > 100 || !validEmail || email.length > 254 || !message || message.length > 5000) {
+        feedback.textContent = 'Enter your name, a valid email address and a message.';
+        if (!name || name.length > 100) nameInput.focus();
+        else if (!validEmail || email.length > 254) emailInput.focus();
+        else messageInput.focus();
+        return;
+      }
+
+      const sendIcon = submitButton.innerHTML;
+      feedback.textContent = 'Sending…';
+      contactForm.setAttribute('aria-busy', 'true');
+      submitButton.disabled = true;
+      submitButton.setAttribute('aria-label', 'Sending message');
+      submitButton.textContent = '…';
+      try {
+        const response = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name,
+            email,
+            message,
+            company: contactForm.elements.namedItem('company')?.value || '',
+          }),
+        });
+        let result = {};
+        try { result = await response.json(); } catch {}
+        if (!response.ok || (result.ok !== true && result.success !== true)) {
+          throw new Error(result.error || result.message || 'Message could not be sent. Please try again.');
+        }
+        contactForm.reset();
+        feedback.textContent = 'Message sent successfully. Thanks for reaching out!';
+      } catch (error) {
+        feedback.textContent = error.message || 'Unable to send your message. Please try again.';
+      } finally {
+        submitButton.disabled = false;
+        submitButton.setAttribute('aria-label', 'Send message');
+        submitButton.innerHTML = sendIcon;
+        contactForm.removeAttribute('aria-busy');
+      }
+    });
+
+    contactForm.addEventListener('input', () => {
+      if (feedback && submitButton && !submitButton.disabled && !feedback.textContent.startsWith('Message sent successfully')) {
+        feedback.textContent = '';
+      }
+    });
+  });
+};
+
+const startContactFormObserver = () => {
+  initializeContactForms();
+  if (document.body && !document.documentElement.dataset.contactFormObserverBound) {
+    document.documentElement.dataset.contactFormObserverBound = 'true';
+    new MutationObserver(initializeContactForms).observe(document.body, { childList: true, subtree: true });
+  }
+};
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', startContactFormObserver, { once: true });
+} else {
+  startContactFormObserver();
 }
 
 const tiltFrame = document.getElementById("tilt-frame");
