@@ -368,7 +368,7 @@
                 <p class="dm-bubble dm-bubble--incoming">Have a design opportunity, an interesting project, or just want to connect?</p>
                 <p class="dm-bubble dm-bubble--incoming">I&apos;d love to hear from you. Drop me a message and let&apos;s start a conversation!</p>
               </div>
-              <form class="dm-compose contact-form" novalidate>
+              <form class="dm-compose contact-form" action="/api/contact" method="post" novalidate>
                 <div class="dm-contact-fields">
                   <label class="visually-hidden" for="dm-name">Your name</label>
                   <input id="dm-name" name="name" type="text" placeholder="Your name" autocomplete="name" maxlength="100" required>
