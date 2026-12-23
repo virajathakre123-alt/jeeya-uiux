@@ -338,7 +338,7 @@
           <h2 id="footer-title" class="site-footer__title">Have an idea?<br><em>Let&apos;s make it meaningful.</em></h2>
           <p class="site-footer__text">Have a project in mind, an idea brewing, or just want to say hello? My inbox is always open.</p>
           <div class="contact-email-row">
-            <a class="site-footer__email" href="mailto:jeeyashrivastavastava49@gmail.com">jeeyashrivastavastava49@gmail.com</a>
+            <span class="site-footer__email">jeeyashrivastavastava49@gmail.com</span>
             <button class="copy-email" type="button" aria-label="Copy email address" title="Copy email address">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="12" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2"></path></svg>
             </button>
@@ -368,15 +368,23 @@
                 <p class="dm-bubble dm-bubble--incoming">Have a design opportunity, an interesting project, or just want to connect?</p>
                 <p class="dm-bubble dm-bubble--incoming">I&apos;d love to hear from you. Drop me a message and let&apos;s start a conversation!</p>
               </div>
-              <form class="dm-compose">
+              <form class="dm-compose contact-form" novalidate>
+                <div class="dm-contact-fields">
+                  <label class="visually-hidden" for="dm-name">Your name</label>
+                  <input id="dm-name" name="name" type="text" placeholder="Your name" autocomplete="name" maxlength="100" required>
+                  <label class="visually-hidden" for="dm-email">Your email address</label>
+                  <input id="dm-email" name="email" type="email" placeholder="Your email" autocomplete="email" maxlength="254" required>
+                </div>
                 <label class="visually-hidden" for="dm-message">Your message to Jeeya</label>
-                <input id="dm-message" name="message" type="text" placeholder="Message…" autocomplete="off">
-                <button type="submit" aria-label="Open email to send your message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 21 3l-7 18-3.5-7-7.5-2.5Zm7.5 2.5L21 3"></path></svg></button>
+                <input id="dm-message" name="message" type="text" placeholder="Message…" autocomplete="off" maxlength="5000" required>
+                <label class="contact-honeypot" aria-hidden="true" for="dm-company">Company</label>
+                <input class="contact-honeypot" id="dm-company" name="company" type="text" tabindex="-1" autocomplete="off">
+                <button type="submit" aria-label="Send message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 21 3l-7 18-3.5-7-7.5-2.5Zm7.5 2.5L21 3"></path></svg></button>
               </form>
-              <p class="dm-feedback" aria-live="polite"></p>
+              <p class="dm-feedback contact-feedback" aria-live="polite"></p>
             </div>
           </div>
-          <p class="phone-caption">A quick note opens in your email app.</p>
+          <p class="phone-caption">Send a quick note directly.</p>
         </div>
       </div>
       <div class="site-footer__meta">

@@ -1,0 +1,29 @@
+{
+  "name": "jeeya-portfolio",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "nodemailer": "^11.1.0",
+    "resend": "^6.50.1"
+  },
+  "version": "1.0.0",
+  "description": "This repository contains the static portfolio pages and a Vercel serverless contact endpoint at `POST /api/contact`.",
+  "main": "script.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/virajathakre123-alt/jeeya-uiux.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/virajathakre123-alt/jeeya-uiux/issues"
+  },
+  "homepage": "https://github.com/virajathakre123-alt/jeeya-uiux#readme"
+}
